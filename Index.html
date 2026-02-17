@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Submission</title>
+</head>
+<body>
+    <h2>User Registration</h2>
+    <form id="userForm">
+        <input type="text" id="name" placeholder="Full Name" required><br><br>
+        <input type="email" id="email" placeholder="Email Address" required><br><br>
+        <button type="submit">Submit to Grid</button>
+    </form>
+
+    <script>
+        document.getElementById('userForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Stops the page from reloading
+            
+            // Get values from the form
+            const userData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+            // Get existing data or start a new array
+            let allEntries = JSON.parse(localStorage.getItem('formEntries')) || [];
+            allEntries.push(userData);
+
+            // Save back to localStorage
+            localStorage.setItem('formEntries', JSON.stringify(allEntries));
+
+            // Redirect to the display page
+            window.location.href = 'display.html';
+        });
+    </script>
+</body>
+</html>
