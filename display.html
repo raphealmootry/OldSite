@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Grid</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f22f22; color: white; }
+    </style>
+</head>
+<body>
+    <h2>Stored Form Data</h2>
+    <table id="dataGrid">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody id="gridBody">
+            </tbody>
+    </table>
+    <br>
+    <a href="index.html">Add More Data</a>
+    <button onclick="localStorage.clear(); location.reload();">Clear All Data</button>
+
+    <script>
+        const gridBody = document.getElementById('gridBody');
+        const storedData = JSON.parse(localStorage.getItem('formEntries')) || [];
+
+        // Loop through data and create table rows
+        storedData.forEach(entry => {
+            let row = `<tr>
+                <td>${entry.name}</td>
+                <td>${entry.email}</td>
+                <td>${entry.timestamp}</td>
+            </tr>`;
+            gridBody.innerHTML += row;
+        });
+    </script>
+</body>
+</html>
